@@ -1,0 +1,1 @@
+"""DirectoryGate identity lifecycle reference."""
