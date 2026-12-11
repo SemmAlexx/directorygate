@@ -1,6 +1,6 @@
 {
-  "name": "directorygate-workspace",
-  "version": "1.0.0",
+  "name": "roster-frontend",
+  "version": "1.2.0",
   "private": true,
   "type": "module",
   "scripts": {

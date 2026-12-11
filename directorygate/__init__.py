@@ -1,1 +1,1 @@
-"""DirectoryGate identity lifecycle reference."""
+"""Roster identity lifecycle reference."""

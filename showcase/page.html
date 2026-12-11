@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="description" content="{{SUMMARY}}" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; media-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'"
+    />
+    <title>Roster · The directory decides access</title>
+    <link rel="stylesheet" href="style.css" />
+    <script src="site.js" defer></script>
+  </head>
+  <body>
+    <header>
+      <a class="wordmark" href="#top">Roster</a>
+      <p>IDENTITY / MEMBERSHIP / APPLICATION ACCESS</p>
+      <nav aria-label="Page">
+        <a href="#directory">The directory</a
+        ><a href="#revocation">Session revocation</a
+        ><a href="#run">Run locally</a><a href="{{REPO}}">Source</a>
+      </nav>
+    </header>
+    <main id="top">
+      <section class="introduction">
+        <p class="edition">LOCAL IDENTITY WORKSPACE / {{VERSION}}</p>
+        <h1>The directory<br />decides access.</h1>
+        <p class="lead">
+          A real Keycloak sign-in proves identity. Roster checks whether that
+          person is active and belongs to the required group — on every
+          protected request.
+        </p>
+        <p class="stack">{{STACK}}</p>
+        <a class="button" href="{{RELEASE}}">Download {{VERSION}}</a>
+      </section>
+      <figure class="directory" id="directory">
+        <img
+          src="{{SCREEN_0}}"
+          alt="Actual Roster people directory with three synthetic identities, working filters and a lifecycle inspector"
+          width="1487"
+        />
+        <figcaption>
+          Actual application / synthetic Northstar Labs directory / captured
+          from the local working product
+        </figcaption>
+      </figure>
+      <section class="person-section">
+        <div>
+          <p class="edition">THE RECORD</p>
+          <h2>One person.<br />Inspectable access.</h2>
+          <p>
+            Search by name or email, filter by status or direct group, then
+            inspect the provisioned ID, immutable OIDC subject, current version
+            and memberships.
+          </p>
+          <p>
+            Operator changes use ETags and an explicit confirmation before
+            deactivation. Re-enabling a record requires a fresh sign-in; it does
+            not restore a revoked session.
+          </p>
+          <a href="{{REPO}}/blob/main/docs/SCIM_SUPPORT.md"
+            >Documented SCIM subset</a
+          >
+        </div>
+        <figure>
+          <img
+            src="{{SCREEN_1}}"
+            alt="Actual Alice Rivera lifecycle review with directory status, subject mapping, version and deactivation control"
+            loading="lazy"
+          />
+          <figcaption>Actual person review / synthetic identity</figcaption>
+        </figure>
+      </section>
+      <section class="revocation" id="revocation">
+        <p class="edition">THE SESSION / A VERIFIED TRANSITION</p>
+        <h2>An open session can lose access.</h2>
+        <p class="lead">
+          In the local walkthrough, Alice first completed a protected request. A
+          scoped SCIM deactivation then revoked that existing application
+          session. The next protected request was refused.
+        </p>
+        <div class="session-pair">
+          <figure>
+            <span class="state-label">BEFORE / PROTECTED REQUEST ACCEPTED</span
+            ><img
+              src="{{SCREEN_5}}"
+              alt="Actual Alice member session after a protected request was accepted by the server"
+              loading="lazy"
+            />
+          </figure>
+          <figure>
+            <span class="state-label">AFTER / SESSION ENDED</span
+            ><img
+              src="{{SCREEN_6}}"
+              alt="Actual Roster session-ended message after SCIM deactivation revoked Alice's existing application session"
+              loading="lazy"
+            />
+          </figure>
+        </div>
+        <p class="clarification">
+          Restoring Alice's directory status did not bring the old session back.
+          The Keycloak identity remains separate; this is application-session
+          revocation, not global logout from other applications.
+        </p>
+      </section>
+      <section class="activity">
+        <div>
+          <p class="edition">THE EVIDENCE</p>
+          <h2>Keep the lifecycle history.</h2>
+          <p>
+            The operator ledger records local OIDC sign-ins, provisioning
+            changes and the number of application sessions revoked. The exported
+            evidence excludes passwords and provisioning tokens.
+          </p>
+          <a href="{{REPO}}/blob/main/docs/VERIFICATION.md"
+            >Verification conditions and limits</a
+          >
+        </div>
+        <figure>
+          <img
+            src="{{SCREEN_2}}"
+            alt="Top of the actual lifecycle event ledger showing the SCIM change that revoked one existing session"
+            loading="lazy"
+          />
+          <figcaption>
+            Top of actual event ledger / synthetic local events / one SCIM event
+            revoked one session
+          </figcaption>
+        </figure>
+      </section>
+      <details class="mobile">
+        <summary>Inspect the mobile directory</summary>
+        <img
+          src="{{SCREEN_4}}"
+          alt="Actual Roster directory at 390 CSS pixels"
+          loading="lazy"
+        />
+      </details>
+      <section class="run" id="run">
+        <div>
+          <p class="edition">RUN THE WORKING PRODUCT</p>
+          <h2>Your own local<br />identity workspace.</h2>
+          <p>
+            Node.js 26.7+, npm 11+ and Python 3.13. The installer prepares the
+            documented local Keycloak tooling. Linux also needs OpenJDK 25.
+          </p>
+          <p>
+            Generated synthetic accounts and provisioning credentials stay in a
+            private local setup file. Sign in through the actual Keycloak page
+            after selecting an organization.
+          </p>
+        </div>
+        <article>
+          <pre><code id="install-command">node scripts/product.mjs check
+node scripts/product.mjs install
+node scripts/product.mjs start</code></pre>
+          <button id="copy-command" type="button">Copy commands</button>
+          <p id="copy-status" role="status"></p>
+          <p>
+            Open <code>{{LOCAL_URL}}</code>. The backend and Keycloak run
+            locally. This public page is a factual walkthrough with real
+            captures.
+          </p>
+          <a href="{{REPO}}/blob/main/docs/USER_GUIDE.md"
+            >Open the user guide</a
+          >
+        </article>
+      </section>
+      <details class="archive">
+        <summary>
+          Historical DirectoryGate 1.0 recording · previous name and interface
+        </summary>
+        <p>
+          The original Keycloak and SCIM workflow is recorded here. Current
+          {{VERSION}} captures appear above.
+        </p>
+        <video
+          controls
+          preload="none"
+          aria-label="Historical DirectoryGate 1.0 identity workflow"
+        >
+          <source src="{{VIDEO}}" type="video/webm" />
+        </video>
+      </details>
+      <section class="scope">
+        <h2>Defined scope.<br />Inspectable implementation.</h2>
+        <div>
+          <p>{{BOUNDARY}}</p>
+          <p>
+            Original self-initiated portfolio product developed with AI
+            assistance. Public identities are synthetic. No paid client
+            engagement, customer adoption, external identity-provider
+            certification or independent security audit is claimed.
+          </p>
+        </div>
+      </section>
+      <footer>
+        <span>Roster / {{VERSION}} / MIT</span
+        ><a href="{{REPO}}/actions">Automated checks</a
+        ><a href="{{REPO}}/blob/main/docs/NAME_CHANGE.md"
+          >Previously DirectoryGate</a
+        ><a href="{{REPO}}/blob/main/SECURITY.md">Security scope</a>
+      </footer>
+    </main>
+  </body>
+</html>

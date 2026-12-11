@@ -10,7 +10,7 @@ Read-only Upwork research on 2026-12-10 found actual requests for corporate iden
 
 These are title-keyword samples with verified client payment and newest-first sorting, not a census of demand or qualified providers. Searches whose titles contained SCIM or SAML returned no matches under those criteria; this does not establish absence of such work in other titles. Proposal counts are application tiers, not the number of available specialists. High demand, provider scarcity, expected contract value and probable earnings for this user were **not established**.
 
-DirectoryGate demonstrates a smaller, independently tested slice: actual local Keycloak OIDC sign-in, a documented SCIM subset, directory-scoped resource management and application-session revocation. It does not demonstrate paid Okta work, a real Entra tenant integration, SAML, formal certification, production deployment or the full scope of any referenced job.
+Roster demonstrates a smaller, independently tested slice: actual local Keycloak OIDC sign-in, a documented SCIM subset, directory-scoped resource management and application-session revocation. It does not demonstrate paid Okta work, a real Entra tenant integration, SAML, formal certification, production deployment or the full scope of any referenced job.
 
 Defensible positioning: “Built and tested a local identity lifecycle application against a real Keycloak provider, with conditional SCIM subset writes and active-session revocation.” For a client, first establish their IdP, exact SCIM behavior, claim/subject mapping, lifecycle ownership, MFA/logout expectations, production access constraints and acceptance tests. A reference repository does not substitute for that provider-specific validation.
 

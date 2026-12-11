@@ -1,12 +1,12 @@
-# DirectoryGate
+# Roster
 
-**Local product release 1.0** · [Watch the real product](https://semmalexx.github.io/directorygate/) · [Download release](https://github.com/SemmAlexx/directorygate/releases/tag/v1.0.0) · [User guide](docs/USER_GUIDE.md) · [Released scope](docs/RELEASE_SCOPE.md)
+**Local product release 1.2** · [Watch the real product](https://semmalexx.github.io/roster/) · [Download release](https://github.com/SemmAlexx/roster/releases/tag/v1.2.0) · [User guide](docs/USER_GUIDE.md) · [Released scope](docs/RELEASE_SCOPE.md)
 
 The public walkthrough contains actual screens and a real local recording. Install the full application on your own machine with the prerequisite check, installer and launcher in the user guide.
 
 **A working identity lifecycle reference with real local Keycloak sign-in and a documented SCIM 2.0 subset.** Provision a person, grant access through a group, then revoke an existing application session by deactivating the directory identity.
 
-![DirectoryGate running after actual Keycloak sign-in](docs/images/directory.png)
+![Roster running after actual Keycloak sign-in](docs/images/directory.png)
 
 Original portfolio project by [SemmAlexx](https://github.com/SemmAlexx). The app, protocol implementation, tests and fixtures are original. All organizations and people in the demonstration are synthetic. The browser signs in through an actual **Keycloak 26.8.2** process; it does not use a simulated login page or a bypassed application session.
 

@@ -1,4 +1,4 @@
-# DirectoryGate 1.0 — released scope
+# Roster 1.0 — released scope
 
 ## Delivered product
 

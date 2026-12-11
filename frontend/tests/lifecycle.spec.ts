@@ -55,9 +55,7 @@ test("actual Keycloak authorization code and PKCE grant the directory workspace"
   page,
 }) => {
   await login(page);
-  await expect(
-    page.getByRole("heading", { name: "People, with access in context." }),
-  ).toBeVisible();
+  await expect(page.getByRole("heading", { name: "People" })).toBeVisible();
   await expect(
     page.getByRole("button", { name: "Review Alice Rivera" }),
   ).toBeVisible();
@@ -291,4 +289,29 @@ test("capture actual Keycloak-integrated application", async ({ page }) => {
     path: root + "docs/images/mobile.png",
     fullPage: true,
   });
+});
+
+test("status, membership and search filters combine without hiding the reset path", async ({
+  page,
+}) => {
+  await login(page);
+  await page
+    .getByRole("combobox", { name: "Filter access group", exact: true })
+    .selectOption({ label: "Directory administrators" });
+  await expect(page.locator(".people tbody")).toContainText("Maya Chen");
+  await expect(page.locator(".people tbody")).not.toContainText("Alice Rivera");
+  await page
+    .getByRole("textbox", { name: "Search people", exact: true })
+    .fill("alice");
+  await expect(page.locator(".empty-directory")).toBeVisible();
+  await page
+    .getByRole("button", { name: "Reset filters", exact: true })
+    .click();
+  await expect(page.locator(".people tbody")).toContainText("Alice Rivera");
+  await page.getByRole("radio", { name: /^Inactive/ }).check();
+  await expect(page.locator(".empty-directory")).toBeVisible();
+  await page
+    .getByRole("button", { name: "Reset filters", exact: true })
+    .click();
+  await expect(page.locator(".people tbody tr")).toHaveCount(3);
 });

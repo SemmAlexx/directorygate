@@ -1,6 +1,6 @@
 {
   "slug": "directorygate",
-  "name": "DirectoryGate",
+  "name": "Roster",
   "tagline": "Access follows the directory.",
   "summary": "A local identity lifecycle workspace with actual Keycloak sign-in, scoped SCIM provisioning and immediate application-session revocation.",
   "stack": "React \u00b7 TypeScript \u00b7 FastAPI \u00b7 SQLite \u00b7 Keycloak \u00b7 OIDC/SCIM",
@@ -31,12 +31,20 @@
     [
       "docs/images/mobile.png",
       "Mobile"
+    ],
+    [
+      "docs/images/member-session.png",
+      "Active member session"
+    ],
+    [
+      "docs/images/session-revoked.png",
+      "Revoked session"
     ]
   ],
   "video": "docs/walkthrough.webm",
   "guide": "docs/SCIM_SUPPORT.md",
   "verification": "docs/VERIFICATION.md",
-  "checks": "24 Python checks and 15 native Keycloak/Chromium workflows",
+  "checks": "24 Python checks and 16 native Keycloak/Chromium workflows",
   "flow": [
     "Start the actual local Keycloak process and choose a synthetic organization.",
     "Sign in through OIDC authorization code + PKCE using a generated local identity.",
@@ -46,5 +54,7 @@
   "boundary": "Documented SCIM subset, two synthetic realms and development H2/SQLite stores. No full SCIM certification, SAML, external IdP compatibility, global provider logout or hosted identity-service claim.",
   "state": "After stopping the stack, retain the private .artifacts/runtime configuration and Keycloak data together. Do not publish generated realm credentials, bearer tokens or databases.",
   "access": "Generated synthetic passwords and local provisioning credentials are in .artifacts/runtime/demo-accounts.json. The user guide explains the two-browser revocation walkthrough.",
-  "version": "1.0.0"
+  "version": "1.2.0",
+  "previousName": "DirectoryGate",
+  "repositorySlug": "roster"
 }

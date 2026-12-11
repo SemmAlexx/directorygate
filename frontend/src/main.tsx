@@ -65,7 +65,9 @@ function App() {
   const [tab, setTab] = useState<Tab>("Directory"),
     [error, setError] = useState(""),
     [busy, setBusy] = useState(false),
-    [filter, setFilter] = useState("");
+    [filter, setFilter] = useState(""),
+    [statusFilter, setStatusFilter] = useState("all"),
+    [groupFilter, setGroupFilter] = useState("");
   const [selected, setSelected] = useState<User | null>(null),
     [confirm, setConfirm] = useState(false),
     [notice, setNotice] = useState("");
@@ -135,18 +137,21 @@ function App() {
   }
   const org = config?.tenants.find((t) => t.id === me?.tenant);
   const users = data?.users ?? [];
-  const visible = users.filter((u) =>
-    [u.userName, u.displayName]
-      .join(" ")
-      .toLowerCase()
-      .includes(filter.toLowerCase()),
+  const visible = users.filter(
+    (u) =>
+      [u.userName, u.displayName]
+        .join(" ")
+        .toLowerCase()
+        .includes(filter.toLowerCase()) &&
+      (statusFilter === "all" || u.active === (statusFilter === "active")) &&
+      (!groupFilter || u.groups.some((g) => g.value === groupFilter)),
   );
   if (!me)
     return (
       <div className="signin">
         <div className="signin-story">
           <a className="brand" href="/">
-            <span className="mark">▥</span>DirectoryGate
+            Roster
           </a>
           <p className="eyebrow">IDENTITY / LIFECYCLE</p>
           <h1>
@@ -202,23 +207,14 @@ function App() {
     );
   return (
     <div className="shell">
-      <aside>
+      <div className="roster-masthead">
         <a className="brand" href="/">
-          <span className="mark">▥</span>DirectoryGate
+          Roster
         </a>
-        <div className="org-switch">
-          <span className="org-icon">{org?.label[0]}</span>
-          <div>
-            <strong>{org?.label}</strong>
-            <small>Isolated identity directory</small>
-          </div>
-          <span className="dot" />
-        </div>
-        <p className="nav-label">IDENTITY WORKSPACE</p>
         <nav aria-label="Workspace">
           {(
             ["Directory", "Access groups", "Activity", "Connection"] as Tab[]
-          ).map((t, i) => (
+          ).map((t) => (
             <button
               key={t}
               aria-label={t}
@@ -229,19 +225,11 @@ function App() {
                 setNotice("");
               }}
             >
-              <span aria-hidden="true">{["♙", "▦", "↗", "⛓"][i]}</span>
               {t}
             </button>
           ))}
-        </nav>
-        <div className="side-note">
-          <span className="dot" /> Lifecycle enforced
-          <p>
-            Access is checked against the current directory on every request.
-          </p>
-        </div>
+        </nav>{" "}
         <div className="identity">
-          <span className="avatar">{me.user.displayName?.[0] ?? "U"}</span>
           <div>
             <strong>{me.user.displayName}</strong>
             <small>
@@ -262,36 +250,23 @@ function App() {
               })
             }
           >
-            ↪
+            Sign out
           </button>
         </div>
-      </aside>
+      </div>
       <main className="main">
-        <header>
-          <span>
-            {org?.label}
-            <b>/</b>
-            {tab}
-          </span>
-          <span className="badge">
-            <i />
-            Keycloak connected
-          </span>
-        </header>
         <div className="content">
           <div className="title-row">
             <div>
-              <p className="eyebrow">
-                WORKFORCE ACCESS / {me.tenant.toUpperCase()}
-              </p>
+              <p className="eyebrow">{org?.label} / LOCAL IDENTITY WORKSPACE</p>
               <h1>
                 {tab === "Directory"
-                  ? "People, with access in context."
+                  ? "People"
                   : tab === "Access groups"
-                    ? "Make permissions intentional."
+                    ? "Access groups"
                     : tab === "Activity"
-                      ? "Every lifecycle change, recorded."
-                      : "A clear contract for provisioning."}
+                      ? "Activity"
+                      : "Connection"}
               </h1>
               <p className="subtitle">
                 {tab === "Directory"
@@ -313,7 +288,7 @@ function App() {
                 })
               }
             >
-              ↻ Refresh
+              Refresh directory
             </button>
           </div>
           {error && (
@@ -324,12 +299,14 @@ function App() {
           )}
           {notice && (
             <div className="notice" role="status">
-              ✓ {notice}
+              {notice}
+              <button className="text-button" onClick={() => setNotice("")}>
+                Dismiss update
+              </button>
             </div>
           )}
           {!me.admin ? (
             <section className="panel member">
-              <span className="big-check">✓</span>
               <h2>You have application access.</h2>
               <p>
                 Your Keycloak identity matches an active provisioned user with a
@@ -355,34 +332,77 @@ function App() {
           ) : (
             data && (
               <>
-                <div className="stats">
-                  <Metric
-                    label="Directory members"
-                    value={users.length}
-                    note="Scoped to this organization"
-                  />
-                  <Metric
-                    label="Active identities"
-                    value={users.filter((u) => u.active).length}
-                    note="Provisioned and enabled"
-                  />
-                  <Metric
-                    label="Access groups"
-                    value={data.groups.length}
-                    note="Direct memberships"
-                  />
-                  <Metric
-                    label="Live app sessions"
-                    value={data.sessions}
-                    note="Revocable server-side sessions"
-                  />
-                </div>
                 {tab === "Directory" && (
-                  <div
-                    className={
-                      selected ? "directory-grid" : "directory-grid single"
-                    }
-                  >
+                  <div className="directory-grid">
+                    <section
+                      className="directory-filters"
+                      aria-label="Directory filters"
+                    >
+                      <h2>Organization</h2>
+                      <p className="organization-name">{org?.label}</p>
+                      <p className="filter-caption">Synthetic workforce</p>
+                      <fieldset>
+                        <legend>Status</legend>
+                        {[
+                          ["all", "All people", users.length],
+                          [
+                            "active",
+                            "Active",
+                            users.filter((u) => u.active).length,
+                          ],
+                          [
+                            "inactive",
+                            "Inactive",
+                            users.filter((u) => !u.active).length,
+                          ],
+                        ].map(([value, label, count]) => (
+                          <label key={value}>
+                            <input
+                              type="radio"
+                              name="directory-status"
+                              value={value}
+                              checked={statusFilter === value}
+                              onChange={() => setStatusFilter(String(value))}
+                            />
+                            {label} ({count})
+                          </label>
+                        ))}
+                      </fieldset>
+                      <label className="group-filter">
+                        Access group
+                        <select
+                          aria-label="Filter access group"
+                          value={groupFilter}
+                          onChange={(e) => setGroupFilter(e.target.value)}
+                        >
+                          <option value="">All groups</option>
+                          {data.groups.map((g) => (
+                            <option key={g.id} value={g.id}>
+                              {g.displayName}
+                            </option>
+                          ))}
+                        </select>
+                      </label>
+                      <p className="filter-caption">
+                        {data.groups.length} direct access groups
+                        <br />
+                        {data.sessions} live application sessions
+                      </p>
+                      <button
+                        className="text-button"
+                        onClick={() => {
+                          setFilter("");
+                          setStatusFilter("all");
+                          setGroupFilter("");
+                        }}
+                      >
+                        Reset filters
+                      </button>
+                      <p className="lifecycle-note">
+                        Current directory status and membership are rechecked on
+                        every protected request.
+                      </p>
+                    </section>
                     <section className="panel people">
                       <div className="section-title">
                         <div>
@@ -406,12 +426,20 @@ function App() {
                             <tr>
                               <th>Person</th>
                               <th>Status</th>
-                              <th>Memberships</th>
                               <th>Identity mapping</th>
+                              <th>Memberships</th>
                               <th />
                             </tr>
                           </thead>
                           <tbody>
+                            {!visible.length && (
+                              <tr>
+                                <td colSpan={5} className="empty-directory">
+                                  No people match these filters. Change a filter
+                                  or reset the directory view.
+                                </td>
+                              </tr>
+                            )}
                             {visible.map((u) => (
                               <tr
                                 key={u.id}
@@ -427,17 +455,6 @@ function App() {
                                       setConfirm(false);
                                     }}
                                   >
-                                    <span
-                                      className={
-                                        "avatar " +
-                                        (!u.active ? "muted-avatar" : "")
-                                      }
-                                    >
-                                      {u.displayName
-                                        ?.split(" ")
-                                        .map((n) => n[0])
-                                        .join("")}
-                                    </span>
                                     <span>
                                       <strong>
                                         {u.displayName ?? u.userName}
@@ -458,15 +475,15 @@ function App() {
                                   </span>
                                 </td>
                                 <td>
-                                  <span className="group-chip">
-                                    {u.groups.length} groups
-                                  </span>
-                                </td>
-                                <td>
                                   <span className="mapping">
                                     {u.externalId
                                       ? "Linked subject"
                                       : "Not linked"}
+                                  </span>
+                                </td>
+                                <td>
+                                  <span className="group-chip">
+                                    {u.groups.length} groups
                                   </span>
                                 </td>
                                 <td>
@@ -478,7 +495,7 @@ function App() {
                                       setConfirm(false);
                                     }}
                                   >
-                                    →
+                                    Review
                                   </button>
                                 </td>
                               </tr>
@@ -491,6 +508,26 @@ function App() {
                         <span>Changes use optimistic version checks</span>
                       </div>
                     </section>
+                    {!selected && (
+                      <section className="person-guide">
+                        <h2>Select a person</h2>
+                        <p>
+                          Choose a person in the directory to inspect identity,
+                          direct group memberships and application access.
+                        </p>
+                        <dl>
+                          <dt>Identity</dt>
+                          <dd>Issuer + immutable subject</dd>
+                          <dt>Membership</dt>
+                          <dd>Active user + required group</dd>
+                          <dt>Application session</dt>
+                          <dd>Rechecked by the server</dd>
+                        </dl>
+                        <p>
+                          Keycloak verifies identity. Roster evaluates access.
+                        </p>
+                      </section>
+                    )}
                     {selected && (
                       <section className="panel detail">
                         <div className="section-title">
@@ -499,12 +536,10 @@ function App() {
                             aria-label="Close person"
                             onClick={() => setSelected(null)}
                           >
-                            ×
+                            Close
                           </button>
                         </div>
-                        <span className="avatar large">
-                          {selected.displayName?.[0]}
-                        </span>
+
                         <h2>{selected.displayName}</h2>
                         <p className="muted">{selected.userName}</p>
                         <dl>
@@ -526,7 +561,6 @@ function App() {
                         <h3>Group memberships</h3>
                         {selected.groups.map((g) => (
                           <p className="membership" key={g.value}>
-                            <span>▦</span>
                             {g.display}
                           </p>
                         ))}
@@ -602,33 +636,11 @@ function App() {
                     )}
                   </div>
                 )}
-                {tab === "Directory" && (
-                  <section className="flow-strip">
-                    <div>
-                      <span>1</span>
-                      <strong>Keycloak verifies identity</strong>
-                      <small>Authorization code + PKCE</small>
-                    </div>
-                    <b>→</b>
-                    <div>
-                      <span>2</span>
-                      <strong>Directory checks access</strong>
-                      <small>Active user + required group</small>
-                    </div>
-                    <b>→</b>
-                    <div>
-                      <span>3</span>
-                      <strong>Application creates a session</strong>
-                      <small>Rechecked on every request</small>
-                    </div>
-                  </section>
-                )}
                 {tab === "Access groups" && (
                   <div className="groups-grid">
                     {data.groups.map((g) => (
                       <section className="panel group-card" key={g.id}>
                         <div className="section-title">
-                          <span className="group-symbol">▦</span>
                           <span className="count">
                             {g.members.length} members
                           </span>
@@ -643,9 +655,6 @@ function App() {
                             const has = g.members.some((m) => m.value === u.id);
                             return (
                               <div key={u.id}>
-                                <span className="avatar">
-                                  {u.displayName?.[0]}
-                                </span>
                                 <div>
                                   <strong>{u.displayName}</strong>
                                   <small>
@@ -714,7 +723,7 @@ function App() {
                         </p>
                       </div>
                       <a className="secondary" href="/api/evidence" download>
-                        Export JSON ↗
+                        Export JSON
                       </a>
                     </div>
                     <div className="table-scroll">
@@ -770,12 +779,12 @@ function App() {
                       </p>
                       <code className="endpoint">{data.base_url}</code>
                       <div className="capabilities">
-                        <span>✓ Users + Groups</span>
-                        <span>✓ Atomic PATCH</span>
-                        <span>✓ ETag checks</span>
-                        <span>✓ Equality filters</span>
-                        <span>✓ Pagination</span>
-                        <span>✓ Session revocation</span>
+                        <span>Users + Groups</span>
+                        <span>Atomic PATCH</span>
+                        <span>ETag checks</span>
+                        <span>Equality filters</span>
+                        <span>Pagination</span>
+                        <span>Session revocation</span>
                       </div>
                       <p className="muted">
                         Bulk, sorting, password changes, nested groups, custom
@@ -791,8 +800,8 @@ function App() {
                       <h2>Verified sign-in, separate access</h2>
                       <p>
                         The local Keycloak server authenticates the person.
-                        DirectoryGate decides whether that verified identity can
-                        enter this application.
+                        Roster decides whether that verified identity can enter
+                        this application.
                       </p>
                       <code className="endpoint">{org?.issuer}</code>
                       <p className="muted">
@@ -811,36 +820,19 @@ function App() {
           )}
           <footer>
             <span>
-              DirectoryGate <b>·</b> Identity is verified. Access is evaluated.
+              Roster <b>·</b> Identity is verified. Access is evaluated.
             </span>
             <a
-              href="https://github.com/SemmAlexx/directorygate"
+              href="https://github.com/SemmAlexx/roster"
               target="_blank"
               rel="noreferrer"
             >
-              Source & scope ↗
+              Source & scope
             </a>
           </footer>
         </div>
       </main>
     </div>
-  );
-}
-function Metric({
-  label,
-  value,
-  note,
-}: {
-  label: string;
-  value: number;
-  note: string;
-}) {
-  return (
-    <section className="stat">
-      <p>{label}</p>
-      <strong>{value.toString().padStart(2, "0")}</strong>
-      <small>{note}</small>
-    </section>
   );
 }
 createRoot(document.getElementById("root")!).render(

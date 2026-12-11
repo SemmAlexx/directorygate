@@ -1,4 +1,4 @@
-# DirectoryGate 1.0 — user guide
+# Roster 1.0 — user guide
 
 A local identity lifecycle workspace with actual Keycloak sign-in, scoped SCIM provisioning and immediate application-session revocation.
 
