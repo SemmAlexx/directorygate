@@ -27,3 +27,7 @@ The distinct public directory dossier uses actual directory, person, active-memb
 ## Boundary
 
 Two synthetic realms, documented SCIM subset, local Keycloak and development H2/SQLite. Application-session revocation is separate from global identity-provider logout. No external IdP integration, general SCIM certification, SAML or hosted production identity service is claimed.
+
+## CI follow-up
+
+The first 1.2 CI run passed 14/16 browser scenarios, including the new filter intersection. It caught an ambiguous shortened People heading selector and a timing-sensitive reauthentication-form check in the existing login helper. The selector now requests the exact heading; the helper waits for the actual Keycloak form before checking Restart login. All session, SCIM and privacy assertions are retained. Release remains gated on the complete rerun.

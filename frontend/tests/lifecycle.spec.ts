@@ -44,6 +44,8 @@ async function login(page: any, tenant = "northstar", person = "maya") {
   expect(url.searchParams.get("nonce")).toBeTruthy();
   expect(url.searchParams.get("state")).toBeTruthy();
   const who = accounts()[tenant].people[person];
+  // Wait for the provider form before inspecting its optional reauthentication control.
+  await page.locator("#kc-login").waitFor({ state: "visible" });
   if (await page.getByRole("button", { name: "Restart login" }).isVisible())
     await page.getByRole("button", { name: "Restart login" }).click();
   await page.locator("#username").fill(who.username);
@@ -55,7 +57,7 @@ test("actual Keycloak authorization code and PKCE grant the directory workspace"
   page,
 }) => {
   await login(page);
-  await expect(page.getByRole("heading", { name: "People" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "People", exact: true })).toBeVisible();
   await expect(
     page.getByRole("button", { name: "Review Alice Rivera" }),
   ).toBeVisible();
