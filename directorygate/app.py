@@ -16,7 +16,7 @@ from .store import Store, digest
 
 
 def create_app(config, data_dir, serve_frontend=True):
-    app = FastAPI(title="Roster", docs_url=None, redoc_url=None)
+    app = FastAPI(title="Roster", version="1.2.0", docs_url=None, redoc_url=None)
     app.add_middleware(
         TrustedHostMiddleware, allowed_hosts=["127.0.0.1", "localhost", "testserver"]
     )
