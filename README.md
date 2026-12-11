@@ -1,5 +1,9 @@
 # DirectoryGate
 
+**Local product release 1.0** · [Watch the real product](https://semmalexx.github.io/directorygate/) · [Download release](https://github.com/SemmAlexx/directorygate/releases/tag/v1.0.0) · [User guide](docs/USER_GUIDE.md) · [Released scope](docs/RELEASE_SCOPE.md)
+
+The public walkthrough contains actual screens and a real local recording. Install the full application on your own machine with the prerequisite check, installer and launcher in the user guide.
+
 **A working identity lifecycle reference with real local Keycloak sign-in and a documented SCIM 2.0 subset.** Provision a person, grant access through a group, then revoke an existing application session by deactivating the directory identity.
 
 ![DirectoryGate running after actual Keycloak sign-in](docs/images/directory.png)

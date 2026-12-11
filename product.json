@@ -1,0 +1,50 @@
+{
+  "slug": "directorygate",
+  "name": "DirectoryGate",
+  "tagline": "Access follows the directory.",
+  "summary": "A local identity lifecycle workspace with actual Keycloak sign-in, scoped SCIM provisioning and immediate application-session revocation.",
+  "stack": "React \u00b7 TypeScript \u00b7 FastAPI \u00b7 SQLite \u00b7 Keycloak \u00b7 OIDC/SCIM",
+  "localUrl": "http://127.0.0.1:8798",
+  "postgres": false,
+  "python": true,
+  "pythonApp": true,
+  "start": [
+    "scripts/demo_stack.py"
+  ],
+  "screens": [
+    [
+      "docs/images/directory.png",
+      "Directory"
+    ],
+    [
+      "docs/images/person.png",
+      "Identity review"
+    ],
+    [
+      "docs/images/activity.png",
+      "Activity evidence"
+    ],
+    [
+      "docs/images/sign-in.png",
+      "Actual sign-in"
+    ],
+    [
+      "docs/images/mobile.png",
+      "Mobile"
+    ]
+  ],
+  "video": "docs/walkthrough.webm",
+  "guide": "docs/SCIM_SUPPORT.md",
+  "verification": "docs/VERIFICATION.md",
+  "checks": "24 Python checks and 15 native Keycloak/Chromium workflows",
+  "flow": [
+    "Start the actual local Keycloak process and choose a synthetic organization.",
+    "Sign in through OIDC authorization code + PKCE using a generated local identity.",
+    "Change access through the operator UI or the bundled SCIM HTTP client.",
+    "Verify that deactivation or required-group removal revokes the existing application session."
+  ],
+  "boundary": "Documented SCIM subset, two synthetic realms and development H2/SQLite stores. No full SCIM certification, SAML, external IdP compatibility, global provider logout or hosted identity-service claim.",
+  "state": "After stopping the stack, retain the private .artifacts/runtime configuration and Keycloak data together. Do not publish generated realm credentials, bearer tokens or databases.",
+  "access": "Generated synthetic passwords and local provisioning credentials are in .artifacts/runtime/demo-accounts.json. The user guide explains the two-browser revocation walkthrough.",
+  "version": "1.0.0"
+}
