@@ -26,3 +26,9 @@ The verification record documents 24 Python checks and 15 native Keycloak/Chromi
 Documented SCIM subset, two synthetic realms and development H2/SQLite stores. No full SCIM certification, SAML, external IdP compatibility, global provider logout or hosted identity-service claim.
 
 Original self-initiated portfolio work developed with AI assistance. All public example data is synthetic; customer contracts, revenue and external deployment are not fabricated.
+
+## Current 1.2 release
+
+**Roster 1.2.0** uses a distinct working interface: People directory: intersecting filters, inline identity details and actual session revocation. Current captures come from the actual local application. [Paired design QA](../design-qa.md) and [implementation CI](https://github.com/SemmAlexx/roster/actions/runs/48813152557) record the observations; the original verification below remains historical evidence. The retained 1.0 video shows the earlier name/interface.
+
+24 domain/contract checks and 16 browser scenarios passed on the implementation commit. Documented SCIM subset, two synthetic realms and development H2/SQLite stores. No full SCIM certification, SAML, external IdP compatibility, global provider logout or hosted identity-service claim.

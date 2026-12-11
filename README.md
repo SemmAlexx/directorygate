@@ -1,5 +1,10 @@
 # Roster
 
+**Current release: [Roster 1.2.0](https://github.com/SemmAlexx/roster/releases/tag/v1.2.0).** People directory: intersecting filters, inline identity details and actual session revocation. [Current product captures](https://semmalexx.github.io/roster/) · [Design checks](design-qa.md) · [Name and compatibility](docs/NAME_CHANGE.md).
+
+The full application runs locally. Public pages contain actual captures and a clearly labelled historical 1.0 recording. Documented SCIM subset, two synthetic realms and development H2/SQLite stores. No full SCIM certification, SAML, external IdP compatibility, global provider logout or hosted identity-service claim.
+
+
 **Local product release 1.2** · [Watch the real product](https://semmalexx.github.io/roster/) · [Download release](https://github.com/SemmAlexx/roster/releases/tag/v1.2.0) · [User guide](docs/USER_GUIDE.md) · [Released scope](docs/RELEASE_SCOPE.md)
 
 The public walkthrough contains actual screens and a real local recording. Install the full application on your own machine with the prerequisite check, installer and launcher in the user guide.

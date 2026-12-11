@@ -1,45 +1,26 @@
 {
-  "release": "1.0.0",
+  "release": "1.2.0",
   "checked": "2026-12-11",
-  "platform": "macOS Apple Silicon",
-  "scope": "Original complete local workflow; public site is a recorded product walkthrough, not a hosted backend.",
-  "lockedInstallAndProductionBuild": true,
-  "prerequisiteCheck": true,
-  "checks": [
-    {
-      "check": "backend",
-      "exitCode": 0,
-      "summary": [
-        "24 passed, 2 warnings in 0.22s"
-      ]
-    },
-    {
-      "check": "python-dependencies",
-      "exitCode": 0,
-      "summary": []
-    },
-    {
-      "check": "browser",
-      "exitCode": 0,
-      "summary": [
-        "15 passed (11.3s)"
-      ]
-    },
-    {
-      "check": "npm-audit",
-      "exitCode": 0,
-      "summary": []
-    },
-    {
-      "check": "showcase-build",
-      "exitCode": 0,
-      "summary": []
-    }
-  ],
-  "thirdPartyDependencyLocksUnchanged": [
-    "frontend/package-lock.json",
-    "requirements.lock"
-  ],
-  "originalSyntheticPublicExamples": true,
-  "modelEvaluationRetained": null
+  "product": "Roster",
+  "previousName": "DirectoryGate",
+  "repositorySlug": "roster",
+  "concept": "People directory: intersecting filters, inline identity details and actual session revocation",
+  "implementationCommit": "316617a46bba20ad6479bd5c94fab40e0e7b8b56",
+  "implementationCiRun": "https://github.com/SemmAlexx/directorygate/actions/runs/48813152557",
+  "ciConclusion": "success",
+  "domainOrContractChecksPassed": 24,
+  "browserScenariosPassed": 16,
+  "additionalNativeIntegrationChecksPassed": 0,
+  "nativeProductionBuildPassed": true,
+  "nativeInAppBrowserFlowsPassed": true,
+  "designQa": "passed",
+  "pairedVisualEvidence": "../design-qa.md",
+  "dependencyChangesComparedWithPreviousMain": [],
+  "privateStateExcluded": true,
+  "originalSyntheticExamples": true,
+  "publicCaptures": "Current 1.2 application; real retained state",
+  "video": "Historical 1.0 recording, explicitly labelled with previous interface/name",
+  "previousReleaseRecord": "evidence/release-1.0.0-verification.json",
+  "scope": "Documented SCIM subset, two synthetic realms and development H2/SQLite stores. No full SCIM certification, SAML, external IdP compatibility, global provider logout or hosted identity-service claim.",
+  "finalPublicationGate": "Exact final source CI, source/history secret scan, license/privacy/large-file review, source/archive equality, release download hashes and every live public file are required before completion."
 }

@@ -20,3 +20,9 @@ The first repeated-login test encountered Keycloak's password-only reauthenticat
 The GitHub workflow runs the same backend and real Keycloak/browser checks on Ubuntu 24.04 with OpenJDK 25. The disposable GitHub-hosted runner uses Playwright's default Chromium launch isolation setting because of the runner's user-namespace restrictions; local runs retain Chromium process isolation. The browser harness gracefully stops its owned application and provider processes.
 
 This is not an independent cryptographic review, a SCIM conformance certification, a test of every OIDC failure mode, or a production load/availability benchmark. Okta, Entra, SAML, MFA policies and cross-application/global provider logout were not implemented or tested. Dependency audits cover the stated Python/npm trees, not all JVM/native components. No production security, real customer deployment or commercial success is inferred from the checks.
+
+## Current 1.2 release
+
+**Roster 1.2.0** uses a distinct working interface: People directory: intersecting filters, inline identity details and actual session revocation. Current captures come from the actual local application. [Paired design QA](../design-qa.md) and [implementation CI](https://github.com/SemmAlexx/roster/actions/runs/48813152557) record the observations; the original verification below remains historical evidence. The retained 1.0 video shows the earlier name/interface.
+
+24 domain/contract checks and 16 browser scenarios passed on the implementation commit. Documented SCIM subset, two synthetic realms and development H2/SQLite stores. No full SCIM certification, SAML, external IdP compatibility, global provider logout or hosted identity-service claim.

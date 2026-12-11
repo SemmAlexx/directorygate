@@ -248,7 +248,7 @@ def create_app(config, data_dir, serve_frontend=True):
                 "note": "Synthetic local demonstration. No access tokens or passwords are exported.",
             },
             headers={
-                "Content-Disposition": 'attachment; filename="directorygate-evidence.json"'
+                "Content-Disposition": 'attachment; filename="roster-evidence.json"'
             },
         )
 

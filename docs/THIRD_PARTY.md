@@ -13,3 +13,7 @@ References: [Keycloak](https://github.com/keycloak/keycloak), [Eclipse Temurin](
 All screenshots were captured from the running synthetic local setup. Keycloak and other vendor trademarks are used descriptively and do not imply certification, partnership or endorsement.
 
 The generated concept in `docs/design/selected-concept.png` is a labelled design reference. Paired design comparisons combine that reference with actual browser captures. Public walkthrough and `docs/images/` use actual synthetic application captures; the reference is never presented as a running-product screenshot. Font stacks reference system fonts without bundling font files. The 1.2 redesign adds no dependency or third-party binary.
+
+## Current 1.2 presentation
+
+Current product screenshots are actual captures of original synthetic local workflows. Generated images under docs/design are labelled visual targets and are not product screenshots or browser evidence. System fonts are not redistributed. Locked dependency versions remain unchanged relative to the previous main release. Original dependency licenses and notices remain applicable.
